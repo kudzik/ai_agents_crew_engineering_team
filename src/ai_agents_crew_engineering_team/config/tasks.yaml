@@ -1,17 +1,50 @@
-research_task:
+design_task:
   description: >
-    Conduct a thorough research about {topic}
-    Make sure you find any interesting and relevant information given
-    the current year is {current_year}.
+    Weź opisane tutaj wysokopoziomowe wymagania i przygotuj szczegółowy projekt w MARKDOWN dla inżyniera;
+    wszystko powinno znaleźć się w jednym module Pythona, opisy klasy i metody w module.
+    Oto wymagania: {requirements}
+    WAŻNE: Zwróć WYŁĄCZNIE projekt w formacie Markdown, szczegółowo opisując klasy i funkcje w module oraz ich funkcjonalność. Zwróć tylko projekt, bez żadnych dodatkowych informacji.
   expected_output: >
-    A list with 10 bullet points of the most relevant information about {topic}
-  agent: researcher
+    Szczegółowy projekt w markdown dla inżyniera, wskazujący klasy i funkcje w module.
+  agent: engineering_lead
+  output_file: output/{module_name}_design.md
 
-reporting_task:
+code_task:
   description: >
-    Review the context you got and expand each topic into a full section for a report.
-    Make sure the report is detailed and contains any and all relevant information.
+    Napisz moduł Pythona implementujący projekt opisany przez lidera inżynierii, aby spełnić wymagania.
+    Oto wymagania: {requirements}
   expected_output: >
-    A fully fledged report with the main topics, each with a full section of information.
-    Formatted as markdown without '```'
-  agent: reporting_analyst
+    Moduł Pythona implementujący projekt i spełniający wymagania.
+    WAŻNE: Zwróć WYŁĄCZNIE surowy kod Pythona bez formatowania Markdown, znaczników bloków kodu ani odwrotnych apostrofów.
+    Wynik powinien być poprawnym kodem Pythona, który można bezpośrednio zapisać do pliku i wykonać.
+  agent: backend_engineer
+  context:
+    - design_task
+  output_file: output/{module_name}
+
+frontend_task:
+  description: >
+    Napisz interfejs Gradio w module app.py, który demonstruje daną klasę backendową w {module_name}.
+    Przyjmij, że jest tylko jeden użytkownik i zachowaj interfejs bardzo prosty – to tylko prototyp lub demo.
+    Oto wymagania: {requirements}
+  expected_output: >
+    Interfejs Gradio w module app.py demonstrujący daną klasę backendową.
+    Plik ma być gotowy do uruchomienia w takiej postaci, w tym samym katalogu co moduł backendu i importować klasę backendową z {module_name}.
+    WAŻNE: Zwróć WYŁĄCZNIE surowy kod Pythona bez formatowania Markdown, znaczników bloków kodu ani odwrotnych apostrofów.
+    Wynik powinien być poprawnym kodem Pythona, który można bezpośrednio zapisać do pliku i wykonać.
+  agent: frontend_engineer
+  context:
+    - code_task
+  output_file: output/app.py
+
+test_task:
+  description: >
+    Napisz testy jednostkowe dla modułu backendowego {module_name} i utwórz plik test_{module_name} w tym samym katalogu co moduł backendu.
+  expected_output: >
+    Moduł test_{module_name} testujący dany moduł backendowy.
+    WAŻNE: Zwróć WYŁĄCZNIE surowy kod Pythona bez formatowania Markdown, znaczników bloków kodu ani odwrotnych apostrofów.
+    Wynik powinien być poprawnym kodem Pythona, który można bezpośrednio zapisać do pliku i wykonać.
+  agent: test_engineer
+  context:
+    - code_task
+  output_file: output/test_{module_name}
